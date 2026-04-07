@@ -1,0 +1,1677 @@
+[
+    {
+        "airline_name": "ABX Air",
+        "iata_designator": "GB",
+        "three_digit_code": 832.0
+    },
+    {
+        "airline_name": "Aegean Airlines",
+        "iata_designator": "A3",
+        "three_digit_code": 390.0
+    },
+    {
+        "airline_name": "Aer Lingus",
+        "iata_designator": "EI",
+        "three_digit_code": 53.0
+    },
+    {
+        "airline_name": "Aeroflot",
+        "iata_designator": "SU",
+        "three_digit_code": 555.0
+    },
+    {
+        "airline_name": "Aeroitalia",
+        "iata_designator": "XZ",
+        "three_digit_code": 419.0
+    },
+    {
+        "airline_name": "Aerolineas Argentinas",
+        "iata_designator": "AR",
+        "three_digit_code": 44.0
+    },
+    {
+        "airline_name": "Aeromexico",
+        "iata_designator": "AM",
+        "three_digit_code": 139.0
+    },
+    {
+        "airline_name": "Africa World Airlines",
+        "iata_designator": "AW",
+        "three_digit_code": 394.0
+    },
+    {
+        "airline_name": "Air Algérie",
+        "iata_designator": "AH",
+        "three_digit_code": 124.0
+    },
+    {
+        "airline_name": "Air Arabia",
+        "iata_designator": "G9",
+        "three_digit_code": 514.0
+    },
+    {
+        "airline_name": "Air Astana",
+        "iata_designator": "KC",
+        "three_digit_code": 465.0
+    },
+    {
+        "airline_name": "Air Astra",
+        "iata_designator": "2A",
+        "three_digit_code": 610.0
+    },
+    {
+        "airline_name": "Air Atlanta Icelandic",
+        "iata_designator": "CC",
+        "three_digit_code": 318.0
+    },
+    {
+        "airline_name": "Air Austral",
+        "iata_designator": "UU",
+        "three_digit_code": 760.0
+    },
+    {
+        "airline_name": "Air Baltic",
+        "iata_designator": "BT",
+        "three_digit_code": 657.0
+    },
+    {
+        "airline_name": "Air Botswana",
+        "iata_designator": "BP",
+        "three_digit_code": 636.0
+    },
+    {
+        "airline_name": "Air Cairo",
+        "iata_designator": "SM",
+        "three_digit_code": 381.0
+    },
+    {
+        "airline_name": "Air Caledonie",
+        "iata_designator": "TY",
+        "three_digit_code": 190.0
+    },
+    {
+        "airline_name": "Air Cambodia",
+        "iata_designator": "K6",
+        "three_digit_code": 188.0
+    },
+    {
+        "airline_name": "Air Canada",
+        "iata_designator": "AC",
+        "three_digit_code": 14.0
+    },
+    {
+        "airline_name": "Air Caraibes",
+        "iata_designator": "TX",
+        "three_digit_code": 427.0
+    },
+    {
+        "airline_name": "Air Changan",
+        "iata_designator": "9H",
+        "three_digit_code": 856.0
+    },
+    {
+        "airline_name": "Air China",
+        "iata_designator": "CA",
+        "three_digit_code": 999.0
+    },
+    {
+        "airline_name": "Air Corsica",
+        "iata_designator": "XK",
+        "three_digit_code": 146.0
+    },
+    {
+        "airline_name": "Air Dolomiti",
+        "iata_designator": "EN",
+        "three_digit_code": 101.0
+    },
+    {
+        "airline_name": "Air Europa",
+        "iata_designator": "UX",
+        "three_digit_code": 996.0
+    },
+    {
+        "airline_name": "Air France",
+        "iata_designator": "AF",
+        "three_digit_code": 57.0
+    },
+    {
+        "airline_name": "Air Guilin",
+        "iata_designator": "GT",
+        "three_digit_code": 730.0
+    },
+    {
+        "airline_name": "Air Hong Kong",
+        "iata_designator": "LD",
+        "three_digit_code": 288.0
+    },
+    {
+        "airline_name": "Air Incheon",
+        "iata_designator": "KJ",
+        "three_digit_code": 994.0
+    },
+    {
+        "airline_name": "Air India",
+        "iata_designator": "AI",
+        "three_digit_code": 98.0
+    },
+    {
+        "airline_name": "Air India Express",
+        "iata_designator": "IX",
+        "three_digit_code": 236.0
+    },
+    {
+        "airline_name": "Air Koryo",
+        "iata_designator": "JS",
+        "three_digit_code": 120.0
+    },
+    {
+        "airline_name": "Air Macau",
+        "iata_designator": "NX",
+        "three_digit_code": 675.0
+    },
+    {
+        "airline_name": "Air Mauritius",
+        "iata_designator": "MK",
+        "three_digit_code": 239.0
+    },
+    {
+        "airline_name": "Air Montenegro",
+        "iata_designator": "4O",
+        "three_digit_code": 400.0
+    },
+    {
+        "airline_name": "Air New Zealand",
+        "iata_designator": "NZ",
+        "three_digit_code": 86.0
+    },
+    {
+        "airline_name": "Air Niugini",
+        "iata_designator": "PX",
+        "three_digit_code": 656.0
+    },
+    {
+        "airline_name": "Air Nostrum",
+        "iata_designator": "YW",
+        "three_digit_code": 694.0
+    },
+    {
+        "airline_name": "Air Peace",
+        "iata_designator": "P4",
+        "three_digit_code": 710.0
+    },
+    {
+        "airline_name": "Air Premia",
+        "iata_designator": "YP",
+        "three_digit_code": 350.0
+    },
+    {
+        "airline_name": "Air Senegal",
+        "iata_designator": "HC",
+        "three_digit_code": 490.0
+    },
+    {
+        "airline_name": "Air Serbia",
+        "iata_designator": "JU",
+        "three_digit_code": 115.0
+    },
+    {
+        "airline_name": "Air Seychelles",
+        "iata_designator": "HM",
+        "three_digit_code": 61.0
+    },
+    {
+        "airline_name": "Air Tahiti",
+        "iata_designator": "VT",
+        "three_digit_code": 135.0
+    },
+    {
+        "airline_name": "Air Tahiti Nui",
+        "iata_designator": "TN",
+        "three_digit_code": 244.0
+    },
+    {
+        "airline_name": "Air Tanzania",
+        "iata_designator": "TC",
+        "three_digit_code": 197.0
+    },
+    {
+        "airline_name": "Air Transat",
+        "iata_designator": "TS",
+        "three_digit_code": 649.0
+    },
+    {
+        "airline_name": "AirBridgeCargo Airlines",
+        "iata_designator": "RU",
+        "three_digit_code": 580.0
+    },
+    {
+        "airline_name": "Aircalin",
+        "iata_designator": "SB",
+        "three_digit_code": 63.0
+    },
+    {
+        "airline_name": "Airhub Airlines",
+        "iata_designator": "RE",
+        "three_digit_code": 521.0
+    },
+    {
+        "airline_name": "Airline GEO SKY",
+        "iata_designator": "D4",
+        "three_digit_code": 330.0
+    },
+    {
+        "airline_name": "Airlink",
+        "iata_designator": "4Z",
+        "three_digit_code": 749.0
+    },
+    {
+        "airline_name": "Alaska Airlines",
+        "iata_designator": "AS",
+        "three_digit_code": 27.0
+    },
+    {
+        "airline_name": "AlMasria Universal Airlines",
+        "iata_designator": "UJ",
+        "three_digit_code": 110.0
+    },
+    {
+        "airline_name": "Amelia",
+        "iata_designator": "8R",
+        "three_digit_code": 948.0
+    },
+    {
+        "airline_name": "American Airlines",
+        "iata_designator": "AA",
+        "three_digit_code": 1.0
+    },
+    {
+        "airline_name": "ANA",
+        "iata_designator": "NH",
+        "three_digit_code": 205.0
+    },
+    {
+        "airline_name": "APG Airlines",
+        "iata_designator": "GP",
+        "three_digit_code": 275.0
+    },
+    {
+        "airline_name": "Arkia Israeli Airlines",
+        "iata_designator": "IZ",
+        "three_digit_code": 238.0
+    },
+    {
+        "airline_name": "Asiana Airlines",
+        "iata_designator": "OZ",
+        "three_digit_code": 988.0
+    },
+    {
+        "airline_name": "ASKY",
+        "iata_designator": "KP",
+        "three_digit_code": 32.0
+    },
+    {
+        "airline_name": "ASL Airlines Belgium",
+        "iata_designator": "3V",
+        "three_digit_code": 756.0
+    },
+    {
+        "airline_name": "ASL Airlines France",
+        "iata_designator": "5O",
+        "three_digit_code": 558.0
+    },
+    {
+        "airline_name": "ASL Airlines Ireland",
+        "iata_designator": "5H",
+        "three_digit_code": 914.0
+    },
+    {
+        "airline_name": "Atlantic Airways",
+        "iata_designator": "RC",
+        "three_digit_code": 767.0
+    },
+    {
+        "airline_name": "Atlas Air",
+        "iata_designator": "5Y",
+        "three_digit_code": 369.0
+    },
+    {
+        "airline_name": "Austrian",
+        "iata_designator": "OS",
+        "three_digit_code": 257.0
+    },
+    {
+        "airline_name": "Avianca",
+        "iata_designator": "AV",
+        "three_digit_code": 134.0
+    },
+    {
+        "airline_name": "Avianca Costa Rica",
+        "iata_designator": "LR",
+        "three_digit_code": 133.0
+    },
+    {
+        "airline_name": "Avianca Ecuador",
+        "iata_designator": "2K",
+        "three_digit_code": 547.0
+    },
+    {
+        "airline_name": "Azerbaijan Airlines",
+        "iata_designator": "J2",
+        "three_digit_code": 771.0
+    },
+    {
+        "airline_name": "Azores Airlines",
+        "iata_designator": "S4",
+        "three_digit_code": 331.0
+    },
+    {
+        "airline_name": "Azul Brazilian Airlines",
+        "iata_designator": "AD",
+        "three_digit_code": 577.0
+    },
+    {
+        "airline_name": "Badr Airlines",
+        "iata_designator": "J4",
+        "three_digit_code": 367.0
+    },
+    {
+        "airline_name": "Bahamasair",
+        "iata_designator": "UP",
+        "three_digit_code": 111.0
+    },
+    {
+        "airline_name": "Bamboo Airways",
+        "iata_designator": "QH",
+        "three_digit_code": 926.0
+    },
+    {
+        "airline_name": "Bangkok Airways",
+        "iata_designator": "PG",
+        "three_digit_code": 829.0
+    },
+    {
+        "airline_name": "Batik Air",
+        "iata_designator": "ID",
+        "three_digit_code": 938.0
+    },
+    {
+        "airline_name": "Batik Air Malaysia",
+        "iata_designator": "OD",
+        "three_digit_code": 816.0
+    },
+    {
+        "airline_name": "BBN Airlines",
+        "iata_designator": "B5",
+        "three_digit_code": 386.0
+    },
+    {
+        "airline_name": "Biman Bangladesh Airlines",
+        "iata_designator": "BG",
+        "three_digit_code": 997.0
+    },
+    {
+        "airline_name": "Binter Canarias",
+        "iata_designator": "NT",
+        "three_digit_code": 474.0
+    },
+    {
+        "airline_name": "Blue Bird Airways",
+        "iata_designator": "BZ",
+        "three_digit_code": 404.0
+    },
+    {
+        "airline_name": "BoA Boliviana de Aviacion",
+        "iata_designator": "OB",
+        "three_digit_code": 930.0
+    },
+    {
+        "airline_name": "Braathens Regional Airways",
+        "iata_designator": "TF*",
+        "three_digit_code": 276.0
+    },
+    {
+        "airline_name": "British Airways",
+        "iata_designator": "BA",
+        "three_digit_code": 125.0
+    },
+    {
+        "airline_name": "Brussels Airlines",
+        "iata_designator": "SN",
+        "three_digit_code": 82.0
+    },
+    {
+        "airline_name": "Bulgaria Air",
+        "iata_designator": "FB",
+        "three_digit_code": 623.0
+    },
+    {
+        "airline_name": "Camair-Co",
+        "iata_designator": "QC",
+        "three_digit_code": 40.0
+    },
+    {
+        "airline_name": "Capital Airlines",
+        "iata_designator": "JD",
+        "three_digit_code": 898.0
+    },
+    {
+        "airline_name": "Cargojet Airways",
+        "iata_designator": "W8",
+        "three_digit_code": 489.0
+    },
+    {
+        "airline_name": "Cargolux",
+        "iata_designator": "CV",
+        "three_digit_code": 172.0
+    },
+    {
+        "airline_name": "Caribbean Airlines",
+        "iata_designator": "BW",
+        "three_digit_code": 106.0
+    },
+    {
+        "airline_name": "Carpatair",
+        "iata_designator": "V3",
+        "three_digit_code": 21.0
+    },
+    {
+        "airline_name": "Cathay Pacific",
+        "iata_designator": "CX",
+        "three_digit_code": 160.0
+    },
+    {
+        "airline_name": "Cebu Pacific",
+        "iata_designator": "5J",
+        "three_digit_code": 203.0
+    },
+    {
+        "airline_name": "CemAir",
+        "iata_designator": "5Z",
+        "three_digit_code": 225.0
+    },
+    {
+        "airline_name": "Chalair",
+        "iata_designator": "CE",
+        "three_digit_code": 980.0
+    },
+    {
+        "airline_name": "Challenge Airlines (BE)",
+        "iata_designator": "X7",
+        "three_digit_code": 744.0
+    },
+    {
+        "airline_name": "Challenge Airlines (IL)",
+        "iata_designator": "5C",
+        "three_digit_code": 700.0
+    },
+    {
+        "airline_name": "China Airlines",
+        "iata_designator": "CI",
+        "three_digit_code": 297.0
+    },
+    {
+        "airline_name": "China Cargo Airlines",
+        "iata_designator": "CK",
+        "three_digit_code": 112.0
+    },
+    {
+        "airline_name": "China Eastern",
+        "iata_designator": "MU",
+        "three_digit_code": 781.0
+    },
+    {
+        "airline_name": "China Express Airlines",
+        "iata_designator": "G5",
+        "three_digit_code": 987.0
+    },
+    {
+        "airline_name": "China Postal Airlines",
+        "iata_designator": "CF",
+        "three_digit_code": 804.0
+    },
+    {
+        "airline_name": "China Southern Airlines",
+        "iata_designator": "CZ",
+        "three_digit_code": 784.0
+    },
+    {
+        "airline_name": "China United Airlines",
+        "iata_designator": "KN",
+        "three_digit_code": 822.0
+    },
+    {
+        "airline_name": "CityJet",
+        "iata_designator": "WX",
+        "three_digit_code": 689.0
+    },
+    {
+        "airline_name": "Clic Air",
+        "iata_designator": "VE",
+        "three_digit_code": 246.0
+    },
+    {
+        "airline_name": "Condor",
+        "iata_designator": "DE",
+        "three_digit_code": 881.0
+    },
+    {
+        "airline_name": "COPA Airlines",
+        "iata_designator": "CM",
+        "three_digit_code": 230.0
+    },
+    {
+        "airline_name": "Corendon Airlines",
+        "iata_designator": "XC",
+        "three_digit_code": 395.0
+    },
+    {
+        "airline_name": "Corsair International",
+        "iata_designator": "SS",
+        "three_digit_code": 923.0
+    },
+    {
+        "airline_name": "Croatia Airlines",
+        "iata_designator": "OU",
+        "three_digit_code": 831.0
+    },
+    {
+        "airline_name": "Cubana",
+        "iata_designator": "CU",
+        "three_digit_code": 136.0
+    },
+    {
+        "airline_name": "Cyprus Airways",
+        "iata_designator": "CY",
+        "three_digit_code": 78.0
+    },
+    {
+        "airline_name": "Delta Air Lines",
+        "iata_designator": "DL",
+        "three_digit_code": 6.0
+    },
+    {
+        "airline_name": "DHL Air",
+        "iata_designator": "D0",
+        "three_digit_code": 936.0
+    },
+    {
+        "airline_name": "DHL Aviation",
+        "iata_designator": "ES*",
+        "three_digit_code": 155.0
+    },
+    {
+        "airline_name": "Discover Airlines",
+        "iata_designator": "4Y",
+        "three_digit_code": 693.0
+    },
+    {
+        "airline_name": "Eastern Airways",
+        "iata_designator": "T3",
+        "three_digit_code": 467.0
+    },
+    {
+        "airline_name": "Edelweiss Air",
+        "iata_designator": "WK",
+        "three_digit_code": 945.0
+    },
+    {
+        "airline_name": "Egyptair",
+        "iata_designator": "MS",
+        "three_digit_code": 77.0
+    },
+    {
+        "airline_name": "EL AL",
+        "iata_designator": "LY",
+        "three_digit_code": 114.0
+    },
+    {
+        "airline_name": "Emirates",
+        "iata_designator": "EK",
+        "three_digit_code": 176.0
+    },
+    {
+        "airline_name": "Estafeta Cargo",
+        "iata_designator": "E7",
+        "three_digit_code": 355.0
+    },
+    {
+        "airline_name": "Ethiopian Airlines",
+        "iata_designator": "ET",
+        "three_digit_code": 71.0
+    },
+    {
+        "airline_name": "Etihad Airways",
+        "iata_designator": "EY",
+        "three_digit_code": 607.0
+    },
+    {
+        "airline_name": "EuroAtlantic Airways",
+        "iata_designator": "YU",
+        "three_digit_code": 551.0
+    },
+    {
+        "airline_name": "European Air Transport",
+        "iata_designator": "QY",
+        "three_digit_code": 615.0
+    },
+    {
+        "airline_name": "Eurowings",
+        "iata_designator": "EW",
+        "three_digit_code": 104.0
+    },
+    {
+        "airline_name": "EVA Air",
+        "iata_designator": "BR",
+        "three_digit_code": 695.0
+    },
+    {
+        "airline_name": "Eznis Airways",
+        "iata_designator": "MG",
+        "three_digit_code": 116.0
+    },
+    {
+        "airline_name": "Fastjet Zimbabwe",
+        "iata_designator": "FN",
+        "three_digit_code": 334.0
+    },
+    {
+        "airline_name": "FedEx Express",
+        "iata_designator": "FX",
+        "three_digit_code": 23.0
+    },
+    {
+        "airline_name": "Fiji Airways",
+        "iata_designator": "FJ",
+        "three_digit_code": 260.0
+    },
+    {
+        "airline_name": "Finnair",
+        "iata_designator": "AY",
+        "three_digit_code": 105.0
+    },
+    {
+        "airline_name": "FlexFlight",
+        "iata_designator": "W2",
+        "three_digit_code": 365.0
+    },
+    {
+        "airline_name": "Fly Baghdad",
+        "iata_designator": "IF",
+        "three_digit_code": 17.0
+    },
+    {
+        "airline_name": "flyadeal",
+        "iata_designator": "F3",
+        "three_digit_code": 560.0
+    },
+    {
+        "airline_name": "flydubai",
+        "iata_designator": "FZ",
+        "three_digit_code": 141.0
+    },
+    {
+        "airline_name": "FlyGabon",
+        "iata_designator": "J7",
+        "three_digit_code": 277.0
+    },
+    {
+        "airline_name": "Flynas",
+        "iata_designator": "XY",
+        "three_digit_code": 593.0
+    },
+    {
+        "airline_name": "FLYONE",
+        "iata_designator": "5F",
+        "three_digit_code": 130.0
+    },
+    {
+        "airline_name": "French Bee",
+        "iata_designator": "BF",
+        "three_digit_code": 396.0
+    },
+    {
+        "airline_name": "Fuzhou Airlines",
+        "iata_designator": "FU",
+        "three_digit_code": 666.0
+    },
+    {
+        "airline_name": "Garuda Indonesia",
+        "iata_designator": "GA",
+        "three_digit_code": 126.0
+    },
+    {
+        "airline_name": "Georgian Airways",
+        "iata_designator": "A9",
+        "three_digit_code": 606.0
+    },
+    {
+        "airline_name": "German Airways",
+        "iata_designator": "ZQ",
+        "three_digit_code": 944.0
+    },
+    {
+        "airline_name": "GetJet Airlines",
+        "iata_designator": "GW*",
+        "three_digit_code": 59.0
+    },
+    {
+        "airline_name": "GlobalX",
+        "iata_designator": "G6",
+        "three_digit_code": 402.0
+    },
+    {
+        "airline_name": "GOL Linhas Aereas",
+        "iata_designator": "G3",
+        "three_digit_code": 127.0
+    },
+    {
+        "airline_name": "Greater Bay Airlines",
+        "iata_designator": "HB",
+        "three_digit_code": 283.0
+    },
+    {
+        "airline_name": "Gulf Air",
+        "iata_designator": "GF",
+        "three_digit_code": 72.0
+    },
+    {
+        "airline_name": "GX Airlines",
+        "iata_designator": "GX",
+        "three_digit_code": 872.0
+    },
+    {
+        "airline_name": "Hahnair",
+        "iata_designator": "HR*",
+        "three_digit_code": 169.0
+    },
+    {
+        "airline_name": "Hainan Airlines",
+        "iata_designator": "HU",
+        "three_digit_code": 880.0
+    },
+    {
+        "airline_name": "Hawaiian Airlines",
+        "iata_designator": "HA",
+        "three_digit_code": 173.0
+    },
+    {
+        "airline_name": "Hebei Airlines",
+        "iata_designator": "NS",
+        "three_digit_code": 836.0
+    },
+    {
+        "airline_name": "Himalaya Airlines",
+        "iata_designator": "H9",
+        "three_digit_code": 769.0
+    },
+    {
+        "airline_name": "Hong Kong Air Cargo",
+        "iata_designator": "RH",
+        "three_digit_code": 828.0
+    },
+    {
+        "airline_name": "Hong Kong Airlines",
+        "iata_designator": "HX",
+        "three_digit_code": 851.0
+    },
+    {
+        "airline_name": "Hong Kong Express Airways",
+        "iata_designator": "UO",
+        "three_digit_code": 128.0
+    },
+    {
+        "airline_name": "IBERIA",
+        "iata_designator": "IB",
+        "three_digit_code": 75.0
+    },
+    {
+        "airline_name": "Iberojet Airlines",
+        "iata_designator": "E9",
+        "three_digit_code": 783.0
+    },
+    {
+        "airline_name": "Icelandair",
+        "iata_designator": "FI",
+        "three_digit_code": 108.0
+    },
+    {
+        "airline_name": "Ikar",
+        "iata_designator": "EO",
+        "three_digit_code": 770.0
+    },
+    {
+        "airline_name": "IndiGo",
+        "iata_designator": "6E",
+        "three_digit_code": 312.0
+    },
+    {
+        "airline_name": "Iran Air",
+        "iata_designator": "IR",
+        "three_digit_code": 96.0
+    },
+    {
+        "airline_name": "Iran Airtour Airline",
+        "iata_designator": "B9",
+        "three_digit_code": 491.0
+    },
+    {
+        "airline_name": "Iran Aseman Airlines",
+        "iata_designator": "EP",
+        "three_digit_code": 815.0
+    },
+    {
+        "airline_name": "Israir",
+        "iata_designator": "6H",
+        "three_digit_code": 818.0
+    },
+    {
+        "airline_name": "ITA Airways",
+        "iata_designator": "AZ",
+        "three_digit_code": 55.0
+    },
+    {
+        "airline_name": "Japan Airlines",
+        "iata_designator": "JL",
+        "three_digit_code": 131.0
+    },
+    {
+        "airline_name": "Japan Transocean Air",
+        "iata_designator": "NU",
+        "three_digit_code": 353.0
+    },
+    {
+        "airline_name": "Jazeera Airways",
+        "iata_designator": "J9",
+        "three_digit_code": 486.0
+    },
+    {
+        "airline_name": "JD Airlines",
+        "iata_designator": "JG",
+        "three_digit_code": 619.0
+    },
+    {
+        "airline_name": "Jeju Air",
+        "iata_designator": "7C",
+        "three_digit_code": 806.0
+    },
+    {
+        "airline_name": "JetBlue",
+        "iata_designator": "B6",
+        "three_digit_code": 279.0
+    },
+    {
+        "airline_name": "Jin Air",
+        "iata_designator": "LJ",
+        "three_digit_code": 718.0
+    },
+    {
+        "airline_name": "Jordan Aviation",
+        "iata_designator": "R5",
+        "three_digit_code": 151.0
+    },
+    {
+        "airline_name": "Juneyao Airlines",
+        "iata_designator": "HO",
+        "three_digit_code": 18.0
+    },
+    {
+        "airline_name": "Kam Air",
+        "iata_designator": "RQ",
+        "three_digit_code": 384.0
+    },
+    {
+        "airline_name": "Kenya Airways",
+        "iata_designator": "KQ",
+        "three_digit_code": 706.0
+    },
+    {
+        "airline_name": "KLM",
+        "iata_designator": "KL",
+        "three_digit_code": 74.0
+    },
+    {
+        "airline_name": "KM Malta Airlines",
+        "iata_designator": "KM",
+        "three_digit_code": 643.0
+    },
+    {
+        "airline_name": "Korean Air",
+        "iata_designator": "KE",
+        "three_digit_code": 180.0
+    },
+    {
+        "airline_name": "Kunming Airlines",
+        "iata_designator": "KY",
+        "three_digit_code": 833.0
+    },
+    {
+        "airline_name": "Kuwait Airways",
+        "iata_designator": "KU",
+        "three_digit_code": 229.0
+    },
+    {
+        "airline_name": "La Compagnie",
+        "iata_designator": "B0",
+        "three_digit_code": 2.0
+    },
+    {
+        "airline_name": "LAM",
+        "iata_designator": "TM",
+        "three_digit_code": 68.0
+    },
+    {
+        "airline_name": "Lao Airlines",
+        "iata_designator": "QV",
+        "three_digit_code": 627.0
+    },
+    {
+        "airline_name": "LATAM Airlines Brasil",
+        "iata_designator": "JJ",
+        "three_digit_code": 957.0
+    },
+    {
+        "airline_name": "LATAM Airlines Colombia",
+        "iata_designator": "4C",
+        "three_digit_code": 35.0
+    },
+    {
+        "airline_name": "LATAM Airlines Ecuador",
+        "iata_designator": "XL",
+        "three_digit_code": 462.0
+    },
+    {
+        "airline_name": "LATAM Airlines Group",
+        "iata_designator": "LA",
+        "three_digit_code": 45.0
+    },
+    {
+        "airline_name": "LATAM Airlines Paraguay",
+        "iata_designator": "PZ",
+        "three_digit_code": 692.0
+    },
+    {
+        "airline_name": "LATAM Airlines Peru",
+        "iata_designator": "LP",
+        "three_digit_code": 544.0
+    },
+    {
+        "airline_name": "LATAM Cargo Brasil",
+        "iata_designator": "M3",
+        "three_digit_code": 549.0
+    },
+    {
+        "airline_name": "LATAM Cargo Chile",
+        "iata_designator": "UC",
+        "three_digit_code": 145.0
+    },
+    {
+        "airline_name": "Link Airways",
+        "iata_designator": "FC",
+        "three_digit_code": 441.0
+    },
+    {
+        "airline_name": "Lion Air",
+        "iata_designator": "JT",
+        "three_digit_code": 990.0
+    },
+    {
+        "airline_name": "Loganair",
+        "iata_designator": "LM",
+        "three_digit_code": 682.0
+    },
+    {
+        "airline_name": "Loong Air",
+        "iata_designator": "GJ",
+        "three_digit_code": 891.0
+    },
+    {
+        "airline_name": "LOT Polish Airlines",
+        "iata_designator": "LO",
+        "three_digit_code": 80.0
+    },
+    {
+        "airline_name": "Lucky Air",
+        "iata_designator": "8L",
+        "three_digit_code": 859.0
+    },
+    {
+        "airline_name": "Lufthansa",
+        "iata_designator": "LH",
+        "three_digit_code": 220.0
+    },
+    {
+        "airline_name": "Lufthansa Cargo",
+        "iata_designator": "LH",
+        "three_digit_code": 20.0
+    },
+    {
+        "airline_name": "Lufthansa CityLine",
+        "iata_designator": "CL",
+        "three_digit_code": 683.0
+    },
+    {
+        "airline_name": "Luxair",
+        "iata_designator": "LG",
+        "three_digit_code": 149.0
+    },
+    {
+        "airline_name": "Madagascar Airlines",
+        "iata_designator": "MD",
+        "three_digit_code": 258.0
+    },
+    {
+        "airline_name": "Malaysia Airlines",
+        "iata_designator": "MH",
+        "three_digit_code": 232.0
+    },
+    {
+        "airline_name": "Mandarin Airlines",
+        "iata_designator": "AE",
+        "three_digit_code": 803.0
+    },
+    {
+        "airline_name": "Martinair Cargo",
+        "iata_designator": "MP",
+        "three_digit_code": 129.0
+    },
+    {
+        "airline_name": "MasAir",
+        "iata_designator": "M7",
+        "three_digit_code": 865.0
+    },
+    {
+        "airline_name": "Mauritania Airlines International",
+        "iata_designator": "L6",
+        "three_digit_code": 495.0
+    },
+    {
+        "airline_name": "Mavi Gök Airlines (MGA)",
+        "iata_designator": "4M",
+        "three_digit_code": 734.0
+    },
+    {
+        "airline_name": "MEA",
+        "iata_designator": "ME",
+        "three_digit_code": 76.0
+    },
+    {
+        "airline_name": "MIAT Mongolian Airlines",
+        "iata_designator": "OM",
+        "three_digit_code": 289.0
+    },
+    {
+        "airline_name": "MNG Airlines",
+        "iata_designator": "MB",
+        "three_digit_code": 716.0
+    },
+    {
+        "airline_name": "Myanmar Airways International",
+        "iata_designator": "8M",
+        "three_digit_code": 599.0
+    },
+    {
+        "airline_name": "Myanmar National Airlines",
+        "iata_designator": "UB",
+        "three_digit_code": 665.0
+    },
+    {
+        "airline_name": "National Airlines",
+        "iata_designator": "N8",
+        "three_digit_code": 416.0
+    },
+    {
+        "airline_name": "Nauru Airlines",
+        "iata_designator": "ON",
+        "three_digit_code": 123.0
+    },
+    {
+        "airline_name": "Neos",
+        "iata_designator": "NO",
+        "three_digit_code": 703.0
+    },
+    {
+        "airline_name": "Nesma Airlines",
+        "iata_designator": "NE",
+        "three_digit_code": 477.0
+    },
+    {
+        "airline_name": "New Pacific Airlines",
+        "iata_designator": "7H",
+        "three_digit_code": 808.0
+    },
+    {
+        "airline_name": "Nile Air",
+        "iata_designator": "NP",
+        "three_digit_code": 325.0
+    },
+    {
+        "airline_name": "Nippon Cargo Airlines",
+        "iata_designator": "KZ",
+        "three_digit_code": 933.0
+    },
+    {
+        "airline_name": "Nok Air",
+        "iata_designator": "DD",
+        "three_digit_code": 596.0
+    },
+    {
+        "airline_name": "NordStar",
+        "iata_designator": "Y7",
+        "three_digit_code": 476.0
+    },
+    {
+        "airline_name": "Nordwind Airlines",
+        "iata_designator": "N4",
+        "three_digit_code": 216.0
+    },
+    {
+        "airline_name": "Norra",
+        "iata_designator": "N7",
+        "three_digit_code": null
+    },
+    {
+        "airline_name": "Nouvelair",
+        "iata_designator": "BJ",
+        "three_digit_code": 796.0
+    },
+    {
+        "airline_name": "Okay Airways",
+        "iata_designator": "BK",
+        "three_digit_code": 866.0
+    },
+    {
+        "airline_name": "Olympic Air",
+        "iata_designator": "OA",
+        "three_digit_code": 50.0
+    },
+    {
+        "airline_name": "Oman Air",
+        "iata_designator": "WY",
+        "three_digit_code": 910.0
+    },
+    {
+        "airline_name": "Overland Airways",
+        "iata_designator": "OF",
+        "three_digit_code": 559.0
+    },
+    {
+        "airline_name": "Pakistan International Airlines",
+        "iata_designator": "PK",
+        "three_digit_code": 214.0
+    },
+    {
+        "airline_name": "PAL Express",
+        "iata_designator": "2P",
+        "three_digit_code": 211.0
+    },
+    {
+        "airline_name": "Paranair",
+        "iata_designator": "ZP",
+        "three_digit_code": 445.0
+    },
+    {
+        "airline_name": "Pegasus Airlines",
+        "iata_designator": "PC",
+        "three_digit_code": 624.0
+    },
+    {
+        "airline_name": "Petroleum Air Services",
+        "iata_designator": "UF",
+        "three_digit_code": 505.0
+    },
+    {
+        "airline_name": "Philippine Airlines",
+        "iata_designator": "PR",
+        "three_digit_code": 79.0
+    },
+    {
+        "airline_name": "Plus Ultra",
+        "iata_designator": "PU",
+        "three_digit_code": 663.0
+    },
+    {
+        "airline_name": "Polar Air Cargo",
+        "iata_designator": "PO",
+        "three_digit_code": 403.0
+    },
+    {
+        "airline_name": "PopulAir",
+        "iata_designator": "HP",
+        "three_digit_code": 415.0
+    },
+    {
+        "airline_name": "Poste Air Cargo",
+        "iata_designator": "M4",
+        "three_digit_code": 408.0
+    },
+    {
+        "airline_name": "Precision Air",
+        "iata_designator": "PW",
+        "three_digit_code": 31.0
+    },
+    {
+        "airline_name": "Privilege Style",
+        "iata_designator": "P6",
+        "three_digit_code": 433.0
+    },
+    {
+        "airline_name": "Qantas",
+        "iata_designator": "QF",
+        "three_digit_code": 81.0
+    },
+    {
+        "airline_name": "Qatar",
+        "iata_designator": "QR",
+        "three_digit_code": 157.0
+    },
+    {
+        "airline_name": "Qingdao Airlines",
+        "iata_designator": "QW",
+        "three_digit_code": 912.0
+    },
+    {
+        "airline_name": "Rossiya Airlines",
+        "iata_designator": "FV",
+        "three_digit_code": 195.0
+    },
+    {
+        "airline_name": "Royal Air Maroc",
+        "iata_designator": "AT",
+        "three_digit_code": 147.0
+    },
+    {
+        "airline_name": "Royal Brunei",
+        "iata_designator": "BI",
+        "three_digit_code": 672.0
+    },
+    {
+        "airline_name": "Royal Jordanian",
+        "iata_designator": "RJ",
+        "three_digit_code": 512.0
+    },
+    {
+        "airline_name": "Ruili Airlines",
+        "iata_designator": "DR",
+        "three_digit_code": 299.0
+    },
+    {
+        "airline_name": "RusLine",
+        "iata_designator": "7R",
+        "three_digit_code": 362.0
+    },
+    {
+        "airline_name": "RwandAir",
+        "iata_designator": "WB",
+        "three_digit_code": 459.0
+    },
+    {
+        "airline_name": "S7 Airlines",
+        "iata_designator": "S7",
+        "three_digit_code": 421.0
+    },
+    {
+        "airline_name": "Safair",
+        "iata_designator": "FA*",
+        "three_digit_code": 640.0
+    },
+    {
+        "airline_name": "Salam Air",
+        "iata_designator": "OV",
+        "three_digit_code": 960.0
+    },
+    {
+        "airline_name": "SAS",
+        "iata_designator": "SK",
+        "three_digit_code": 117.0
+    },
+    {
+        "airline_name": "SATA Air Acores",
+        "iata_designator": "SP",
+        "three_digit_code": 737.0
+    },
+    {
+        "airline_name": "Saudi Arabian Airlines",
+        "iata_designator": "SV",
+        "three_digit_code": 65.0
+    },
+    {
+        "airline_name": "SCAT Airlines",
+        "iata_designator": "DV",
+        "three_digit_code": 655.0
+    },
+    {
+        "airline_name": "Scoot",
+        "iata_designator": "TR",
+        "three_digit_code": 668.0
+    },
+    {
+        "airline_name": "SF Airlines",
+        "iata_designator": "O3",
+        "three_digit_code": 921.0
+    },
+    {
+        "airline_name": "Shandong Airlines",
+        "iata_designator": "SC",
+        "three_digit_code": 324.0
+    },
+    {
+        "airline_name": "Shanghai Airlines",
+        "iata_designator": "FM",
+        "three_digit_code": 774.0
+    },
+    {
+        "airline_name": "Shenzhen Airlines",
+        "iata_designator": "ZH",
+        "three_digit_code": 479.0
+    },
+    {
+        "airline_name": "Sichuan Airlines",
+        "iata_designator": "3U",
+        "three_digit_code": 876.0
+    },
+    {
+        "airline_name": "Silk Way West Airlines",
+        "iata_designator": "7L",
+        "three_digit_code": 501.0
+    },
+    {
+        "airline_name": "Singapore Airlines",
+        "iata_designator": "SQ",
+        "three_digit_code": 618.0
+    },
+    {
+        "airline_name": "SKY Airline",
+        "iata_designator": "H2",
+        "three_digit_code": 605.0
+    },
+    {
+        "airline_name": "Sky express",
+        "iata_designator": "GQ",
+        "three_digit_code": 633.0
+    },
+    {
+        "airline_name": "Smartavia",
+        "iata_designator": "5N",
+        "three_digit_code": 316.0
+    },
+    {
+        "airline_name": "Smartwings",
+        "iata_designator": "QS",
+        "three_digit_code": 797.0
+    },
+    {
+        "airline_name": "Solomon Airlines",
+        "iata_designator": "IE",
+        "three_digit_code": 193.0
+    },
+    {
+        "airline_name": "Somon Air",
+        "iata_designator": "SZ",
+        "three_digit_code": 413.0
+    },
+    {
+        "airline_name": "South African Airways",
+        "iata_designator": "SA",
+        "three_digit_code": 83.0
+    },
+    {
+        "airline_name": "Southwest Airlines",
+        "iata_designator": "WN",
+        "three_digit_code": 526.0
+    },
+    {
+        "airline_name": "Southwind Airlines",
+        "iata_designator": "2S",
+        "three_digit_code": 263.0
+    },
+    {
+        "airline_name": "SpiceJet",
+        "iata_designator": "SG",
+        "three_digit_code": 775.0
+    },
+    {
+        "airline_name": "SriLankan",
+        "iata_designator": "UL",
+        "three_digit_code": 603.0
+    },
+    {
+        "airline_name": "STARLUX Airlines",
+        "iata_designator": "JX",
+        "three_digit_code": 189.0
+    },
+    {
+        "airline_name": "Sun Country Airlines",
+        "iata_designator": "SY",
+        "three_digit_code": 337.0
+    },
+    {
+        "airline_name": "SunExpress",
+        "iata_designator": "XQ",
+        "three_digit_code": 564.0
+    },
+    {
+        "airline_name": "Suparna Airlines",
+        "iata_designator": "Y8",
+        "three_digit_code": 871.0
+    },
+    {
+        "airline_name": "Swiftair",
+        "iata_designator": "WT",
+        "three_digit_code": 221.0
+    },
+    {
+        "airline_name": "SWISS",
+        "iata_designator": "LX",
+        "three_digit_code": 724.0
+    },
+    {
+        "airline_name": "Syrianair",
+        "iata_designator": "RB",
+        "three_digit_code": 70.0
+    },
+    {
+        "airline_name": "T'way Air",
+        "iata_designator": "TW",
+        "three_digit_code": 722.0
+    },
+    {
+        "airline_name": "TAAG Angola Airlines",
+        "iata_designator": "DT",
+        "three_digit_code": 118.0
+    },
+    {
+        "airline_name": "TACA",
+        "iata_designator": "TA",
+        "three_digit_code": 202.0
+    },
+    {
+        "airline_name": "TAG Airlines",
+        "iata_designator": "5U",
+        "three_digit_code": 411.0
+    },
+    {
+        "airline_name": "Tailwind Airlines",
+        "iata_designator": "TI*",
+        "three_digit_code": 768.0
+    },
+    {
+        "airline_name": "TAP Air Portugal",
+        "iata_designator": "TP",
+        "three_digit_code": 47.0
+    },
+    {
+        "airline_name": "TAROM",
+        "iata_designator": "RO",
+        "three_digit_code": 281.0
+    },
+    {
+        "airline_name": "Tassili Airlines",
+        "iata_designator": "SF",
+        "three_digit_code": 515.0
+    },
+    {
+        "airline_name": "Thai Airways International",
+        "iata_designator": "TG",
+        "three_digit_code": 217.0
+    },
+    {
+        "airline_name": "Thai Lion Air",
+        "iata_designator": "SL",
+        "three_digit_code": 310.0
+    },
+    {
+        "airline_name": "Tianjin Airlines",
+        "iata_designator": "GS",
+        "three_digit_code": 826.0
+    },
+    {
+        "airline_name": "Tibet Airlines",
+        "iata_designator": "TV",
+        "three_digit_code": 88.0
+    },
+    {
+        "airline_name": "TUIfly",
+        "iata_designator": "X3",
+        "three_digit_code": 617.0
+    },
+    {
+        "airline_name": "Tunisair",
+        "iata_designator": "TU",
+        "three_digit_code": 199.0
+    },
+    {
+        "airline_name": "Turkish Airlines",
+        "iata_designator": "TK",
+        "three_digit_code": 235.0
+    },
+    {
+        "airline_name": "TUS Airways",
+        "iata_designator": "U8",
+        "three_digit_code": 34.0
+    },
+    {
+        "airline_name": "ULS Airlines Cargo",
+        "iata_designator": "GO",
+        "three_digit_code": 444.0
+    },
+    {
+        "airline_name": "UNI AIR",
+        "iata_designator": "B7",
+        "three_digit_code": 525.0
+    },
+    {
+        "airline_name": "United Airlines",
+        "iata_designator": "UA",
+        "three_digit_code": 16.0
+    },
+    {
+        "airline_name": "UPS Airlines",
+        "iata_designator": "5X",
+        "three_digit_code": 406.0
+    },
+    {
+        "airline_name": "Ural Airlines",
+        "iata_designator": "U6",
+        "three_digit_code": 262.0
+    },
+    {
+        "airline_name": "Urumqi Air",
+        "iata_designator": "UQ",
+        "three_digit_code": 886.0
+    },
+    {
+        "airline_name": "US-Bangla Airlines",
+        "iata_designator": "BS",
+        "three_digit_code": 779.0
+    },
+    {
+        "airline_name": "UTair",
+        "iata_designator": "UT",
+        "three_digit_code": 298.0
+    },
+    {
+        "airline_name": "Uzbekistan Airways",
+        "iata_designator": "HY",
+        "three_digit_code": 250.0
+    },
+    {
+        "airline_name": "Vietjet",
+        "iata_designator": "VJ",
+        "three_digit_code": 978.0
+    },
+    {
+        "airline_name": "Vietnam Airlines",
+        "iata_designator": "VN",
+        "three_digit_code": 738.0
+    },
+    {
+        "airline_name": "Virgin Atlantic",
+        "iata_designator": "VS",
+        "three_digit_code": 932.0
+    },
+    {
+        "airline_name": "Virgin Australia",
+        "iata_designator": "VA",
+        "three_digit_code": 795.0
+    },
+    {
+        "airline_name": "Voepass Linhas Aereas",
+        "iata_designator": "2Z",
+        "three_digit_code": 678.0
+    },
+    {
+        "airline_name": "Volaris",
+        "iata_designator": "Y4",
+        "three_digit_code": 36.0
+    },
+    {
+        "airline_name": "Volotea",
+        "iata_designator": "V7",
+        "three_digit_code": 712.0
+    },
+    {
+        "airline_name": "Vueling",
+        "iata_designator": "VY",
+        "three_digit_code": 30.0
+    },
+    {
+        "airline_name": "Wamos Air",
+        "iata_designator": "EB",
+        "three_digit_code": 460.0
+    },
+    {
+        "airline_name": "West Air",
+        "iata_designator": "PN",
+        "three_digit_code": 847.0
+    },
+    {
+        "airline_name": "WestJet",
+        "iata_designator": "WS",
+        "three_digit_code": 838.0
+    },
+    {
+        "airline_name": "White coloured by you",
+        "iata_designator": "WI",
+        "three_digit_code": 97.0
+    },
+    {
+        "airline_name": "Wideroe",
+        "iata_designator": "WF",
+        "three_digit_code": 701.0
+    },
+    {
+        "airline_name": "World2Fly",
+        "iata_designator": "2W",
+        "three_digit_code": 825.0
+    },
+    {
+        "airline_name": "Xiamen Airlines",
+        "iata_designator": "MF",
+        "three_digit_code": 731.0
+    },
+    {
+        "airline_name": "YTO Cargo Airlines",
+        "iata_designator": "YG",
+        "three_digit_code": 860.0
+    }
+]

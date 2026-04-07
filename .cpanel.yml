@@ -1,0 +1,23 @@
+---
+deployment:
+  tasks:
+    # Navigate to project directory
+    - export DEPLOYPATH=/home/$USER/td.tecnovates.com
+    - cd $DEPLOYPATH
+    # Fetch all changes from remote
+    - /usr/local/bin/git fetch --all
+    # Force checkout all files from main branch (restores deleted files)
+    - /usr/local/bin/git checkout -f origin/main -- .
+    # Reset to match remote exactly
+    - /usr/local/bin/git reset --hard origin/main
+    # Make sure we're on main branch
+    - /usr/local/bin/git checkout main
+    # Pull latest changes
+    - /usr/local/bin/git pull origin main --force
+    # Clear Laravel cache
+    - /usr/bin/php artisan optimize:clear || true
+    # Cache Laravel for production
+    - /usr/bin/php artisan config:cache || true
+    - /usr/bin/php artisan route:cache || true
+    - /usr/bin/php artisan view:cache || true
+    - echo "Deployment completed - all files restored!"

@@ -1,0 +1,1037 @@
+### ============================================
+### AMADEUS API BOOKING FLOW REFERENCE (UPDATED)
+### ============================================
+###
+### BOOKING FLOW WITH SEPARATE API CALLS
+### ============================================
+###
+### This flow requires making separate API calls in sequence to maintain transaction control.
+### Each API response includes session information for subsequent calls.
+###
+### STEP 1: SEARCH (Stateless)
+###    - POST /api/flights/search → Fare_MasterPricerTravelBoardSearch
+###    - POST /api/flights/pricing_rules → Fare_InformativePricingWithoutPNR + Fare_CheckRules
+###
+### STEP 2: CREATE PNR (Session Start)
+###    - POST /api/flights/createpnr → Air_SellFromRecommendation + PNR_AddMultiElements (Add Pax)
+###    - POST /api/flights/create-multi-segment-pnr → Multi-segment variant
+###    - Response includes: pnrNumber, sessionId, sequenceNumber, securityToken
+###
+### STEP 3: CONFIRM PRICING (Session InSeries)
+###    - POST /api/flights/fare_price → Fare_PricePNRWithBookingClass
+###    - Request: pnrNumber, awsseSessionId, awsseSequenceNumber, awsseSecurityToken
+###    - Response: Confirmed pricing details
+###
+### STEP 4: STORE PRICING (Session InSeries)
+###    - POST /api/flights/ticket_CreateTSTFromPricing → Ticket_CreateTSTFromPricing
+###    - Response: TST reference information
+###
+### STEP 5: SAVE PNR (Session End)
+###    - POST /api/flights/pnr_save → PNR_AddMultiElements (Option 11 - SAVE)
+###    - Request: pnrNumber, awsseSessionId, awsseSequenceNumber, awsseSecurityToken
+###    - Response: Confirmed PNR with SAVE operation
+###
+### STEP 6: PAYMENT (Optional - Separate Session)
+###    - POST /api/flights/pnr_retrieve → PNR_Retrieve (New session)
+###    - POST /api/flights/createFormOfPayment → FOP_CreateFormOfPayment
+###
+### STEP 7: TICKETING (Optional - Separate Session)
+###    - POST /api/flights/issue_ticket → DocIssuance_IssueTicket
+###
+### NOTE: Each step must be executed in order. Session credentials from one step
+### are used in the next step to maintain the transaction context.
+###
+### NOTE: Prices returned in search (MasterPricer) are INDICATIVE.
+### Confirmed prices are obtained during pricing confirmation via Fare_PricePNRWithBookingClass.
+###
+POST http://localhost:8000/api/flights/search
+Content-Type: application/json
+Accept: application/json
+
+{
+    "departure": "CMB",
+    "arrival": "DXB",
+    "date": "200326",
+    "return_date": 0,
+    "class_type": "C",
+    "passengers": {
+        "ADT": 2
+    }
+}
+
+### ============================================
+### ROUND-TRIP FLIGHT SEARCH
+### ============================================
+### Use return_date to search for round-trip flights
+### The system will automatically swap origin/destination for return leg
+POST http://localhost:8000/api/flights/search
+Content-Type: application/json
+Accept: application/json
+
+{
+    "departure": "CMB",
+    "arrival": "NRT",
+    "date": "280326",
+    "return_date": "270326",
+    "class_type": "Y",
+    "passengers": {
+        "ADT": 2,
+        "CHD": 1
+    }
+}
+
+### ============================================
+### MULTI-CITY FLIGHT SEARCH (3+ Cities)
+### ============================================
+### Use ismultiway array to search for multi-city itineraries
+### Example: CMB → DXB → LHR → CMB
+POST http://localhost:8000/api/flights/search
+Content-Type: application/json
+Accept: application/json
+
+{
+    "departure": "CMB",
+    "arrival": "DXB",
+    "date": "200226",
+    "class_type": "Y",
+    "passengers": {
+        "ADT": 2
+    },
+    "ismultiway": [
+        {
+            "departure": "CMB",
+            "arrival": "DXB",
+            "date": "200226"
+        },
+        {
+            "departure": "DXB",
+            "arrival": "LHR",
+            "date": "250226"
+        },
+        {
+            "departure": "LHR",
+            "arrival": "CMB",
+            "date": "050326"
+        }
+    ]
+}
+
+### ============================================
+### MULTI-CITY WITH SURFACE SEGMENT (Open Jaw)
+### ============================================
+### For surface segments (ARNK - Arrival Unknown), you indicate ground travel
+### Example: CMB → DXB (fly), DXB → ABU (surface/ground), ABU → CMB (fly)
+### Note: In search, we only include flight segments, not surface
+POST http://localhost:8000/api/flights/search
+Content-Type: application/json
+Accept: application/json
+
+{
+    "departure": "CMB",
+    "arrival": "DXB",
+    "date": "200226",
+    "class_type": "Y",
+    "passengers": {
+        "ADT": 1
+    },
+    "ismultiway": [
+        {
+            "departure": "CMB",
+            "arrival": "DXB",
+            "date": "200226"
+        },
+        {
+            "departure": "AUH",
+            "arrival": "CMB",
+            "date": "270226"
+        }
+    ]
+}
+
+### ============================================
+### PASSENGER COMBINATIONS
+### ============================================
+
+### 1 Adult + 1 Child
+POST http://localhost:8000/api/flights/search
+Content-Type: application/json
+Accept: application/json
+
+{
+    "departure": "CMB",
+    "arrival": "NRT",
+    "date": "260326",
+    "return_date": 0,
+    "class_type": "Y",
+    "passengers": {
+        "ADT": 1,
+        "CHD": 1
+    }
+}
+
+### 1a. Search Flights (Decoupled)
+# This search no longer returns pricing_rules bundled
+POST http://localhost:8000/api/flights/search
+Content-Type: application/json
+Accept: application/json
+
+{
+    "travelMode": "one_way",
+    "from": "CMB",
+    "to": "DXB",
+    "departureDate": "2026-03-25",
+    "adults": 1,
+    "children": 0,
+    "infants": 0,
+    "selectedClass": {"id": "Y", "name": "Economy"}
+}
+
+### 1b. Fetch Pricing for Specific Flight
+# Use a flight object from the results above
+POST http://localhost:8000/flights/fetch-pricing
+Content-Type: application/json
+Accept: application/json
+
+{
+    "flight": {
+        "refNumber": "1",
+        "flightInfo": [
+            {
+                "departureAirport": "CMB",
+                "arrivalAirport": "DXB",
+                "departureTime": "250326, 18:25",
+                "arrivalTime": "250326, 21:50",
+                "airlineCode": "UL",
+                "flightNumber": "225",
+                "rbd": "O",
+                "duration": "04h 55m"
+            }
+        ],
+        "price": {
+            "finalPrice": 100000,
+            "currency": "LKR",
+            "passengerDetails": [
+                {
+                    "passengerType": "Adult",
+                    "finalPrice": 100000
+                }
+            ]
+        }
+    }
+}
+
+### 2 Adults + 1 Child + 1 Infant
+POST http://localhost:8000/api/flights/search
+Content-Type: application/json
+Accept: application/json
+
+{
+    "departure": "CMB",
+    "arrival": "DXB",
+    "date": "280326",
+    "return_date": 0,
+    "class_type": "Y",
+    "passengers": {
+        "ADT": 2,
+        "CHD": 1
+    }
+}
+
+### Fare Check And FareRules (InformativePricing)
+### NOTE: This provides a better indicative price than search but is still stateless.
+GET http://localhost:8000/api/flights/pricing_rules
+Content-Type: application/json
+Accept: application/json
+
+{
+  "segments": [
+    {
+      "departureAirport": "CMB",
+      "arrivalAirport": "CGK",
+      "departureDate": "180326",
+      "departureTime": "0725",
+      "arrivalDate": "180326",
+      "arrivalTime": "1335",
+      "marketingCompany": "UL",
+      "operatingCompany": "UL",
+      "flightNumber": "364",
+      "bookingClass": "L"
+    },
+    {
+      "departureAirport": "CGK",
+      "arrivalAirport": "KUL",
+      "departureDate": "180326",
+      "departureTime": "1540",
+      "arrivalDate": "180326",
+      "arrivalTime": "1850",
+      "marketingCompany": "UL",
+      "operatingCompany": "MH",
+      "flightNumber": "2720",
+      "bookingClass": "L"
+    },
+    {
+      "departureAirport": "KUL",
+      "arrivalAirport": "CMB",
+      "departureDate": "250326",
+      "departureTime": "1630",
+      "arrivalDate": "250326",
+      "arrivalTime": "1735",
+      "marketingCompany": "W2",
+      "operatingCompany": "8D",
+      "flightNumber": "1864",
+      "bookingClass": "L"
+    }
+  ]
+}
+
+### ============================================
+### TEST MULTI-CARRIER: EK + FZ (CMB → DXB → DOH)
+### ============================================
+### Real frontend payload converted to pricing_rules format.
+### EK (Emirates) + FZ (FlyDubai) — different marketing companies.
+POST http://localhost:8000/api/flights/pricing_rules
+Content-Type: application/json
+Accept: application/json
+
+{
+  "segments": [
+    {
+      "departureAirport": "CMB",
+      "arrivalAirport": "DXB",
+      "departureDate": "280326",
+      "departureTime": "0240",
+      "arrivalDate": "280326",
+      "arrivalTime": "0545",
+      "marketingCompany": "EK",
+      "operatingCompany": "EK",
+      "flightNumber": "649",
+      "bookingClass": "O"
+    },
+    {
+      "departureAirport": "DXB",
+      "arrivalAirport": "DOH",
+      "departureDate": "280326",
+      "departureTime": "0850",
+      "arrivalDate": "280326",
+      "arrivalTime": "0905",
+      "marketingCompany": "FZ",
+      "operatingCompany": "FZ",
+      "flightNumber": "1",
+      "bookingClass": "O"
+    }
+  ]
+}
+
+### Create PNR (Single Passenger)
+### This endpoint creates initial PNR with flight segments and passenger details.
+### Returns PNR data. Use subsequent endpoints for pricing and saving.
+POST http://localhost:8000/api/flights/createpnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "origin": "CMB",
+    "destination": "DXB",
+    "departureDate": "200226",
+    "departureTime": "1400",
+    "arrivalDate": "200226",
+    "arrivalTime": "1710",
+    "marketingCompany": "UL",
+    "operatingCompany": "UL",
+    "flightNumber": "231",
+    "bookingClass": "Y",
+    "flightIndicator": "ET",
+    "passengerSurname": "SANK",
+    "passengerFirstName": "ANU",
+    "passportNumber": "7777777",
+    "passportNationality": "LK",
+    "passportExpiry": "060629",
+    "passengerType": "ADT",
+    "email": "manuradasanka@gmail.com",
+    "phone": "+94713100963",
+    "dateOfBirth": "300197",
+    "gender": "M",
+    "ticketDate": "180226",
+    "ticketPrice": 45000,
+    "currency": "LKR"
+}
+
+### Create PNR with Multiple Passengers
+### This endpoint creates initial PNR with flight segments and passenger details.
+### Returns PNR data. Use subsequent endpoints for pricing and saving.
+POST http://localhost:8000/api/flights/createpnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "origin": "CMB",
+    "destination": "DXB",
+    "departureDate": "200226",
+    "departureTime": "1400",
+    "arrivalDate": "200226",
+    "arrivalTime": "1710",
+    "marketingCompany": "UL",
+    "operatingCompany": "UL",
+    "flightNumber": "231",
+    "bookingClass": "Y",
+    "flightIndicator": "ET",
+    "ticketPrice": 90000,
+    "currency": "LKR",
+    "passengers": [
+        {
+            "surname": "PRADEEP",
+            "firstName": "LASANTHA",
+            "type": "Adult",
+            "email": "lasanthapradeep@gmail.com",
+            "phone": "+94713501706",
+            "passportNumber": "NV123456",
+            "passportNationality": "LK",
+            "passportExpiry": "180130",
+            "dateOfBirth": "230897",
+            "gender": "Male"
+        },
+        {
+            "surname": "USER",
+            "firstName": "DEMO",
+            "type": "Adult",
+            "email": "demo@example.com",
+            "phone": "+94771234567",
+            "passportNumber": "NV789012",
+            "passportNationality": "LK",
+            "passportExpiry": "200631",
+            "dateOfBirth": "150595",
+            "gender": "Female"
+        }
+    ]
+}
+
+### ============================================
+### MULTI-SEGMENT PNR (Connecting Flights)
+### This endpoint creates initial PNR with multiple flight segments and passenger details.
+### Returns PNR data. Use subsequent endpoints for pricing and saving.
+POST http://localhost:8000/api/flights/create-multi-segment-pnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "segments": [
+        {
+            "origin": "CMB",
+            "destination": "DEL",
+            "departureDate": "200226",
+            "departureTime": "0820",
+            "arrivalDate": "200226",
+            "arrivalTime": "1200",
+            "marketingCompany": "AI",
+            "operatingCompany": "AI",
+            "flightNumber": "282",
+            "bookingClass": "Y"
+        },
+        {
+            "origin": "DEL",
+            "destination": "DXB",
+            "departureDate": "200226",
+            "departureTime": "2010",
+            "arrivalDate": "200226",
+            "arrivalTime": "2245",
+            "marketingCompany": "AI",
+            "operatingCompany": "AI",
+            "flightNumber": "995",
+            "bookingClass": "Y"
+        }
+    ],
+    "flightIndicator": "ET",
+    "ticketPrice": 120000,
+    "currency": "LKR",
+    "passengers": [
+        {
+            "surname": "PRADEEP",
+            "firstName": "LASANTHA",
+            "type": "Adult",
+            "email": "lasanthapradeep@gmail.com",
+            "phone": "+94713501706",
+            "passportNumber": "NV123456",
+            "passportNationality": "LK",
+            "passportExpiry": "180130",
+            "dateOfBirth": "230897",
+            "gender": "Male"
+        }
+    ]
+}
+
+### ============================================
+### ROUND-TRIP PNR (Outbound + Return)
+### This endpoint creates initial PNR with round-trip segments and passenger details.
+### Returns PNR data. Use subsequent endpoints for pricing and saving.
+POST http://localhost:8000/api/flights/create-multi-segment-pnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "segments": [
+        {
+            "origin": "CMB",
+            "destination": "DXB",
+            "departureDate": "200226",
+            "departureTime": "1400",
+            "arrivalDate": "200226",
+            "arrivalTime": "1710",
+            "marketingCompany": "UL",
+            "operatingCompany": "UL",
+            "flightNumber": "231",
+            "bookingClass": "Y"
+        },
+        {
+            "origin": "DXB",
+            "destination": "CMB",
+            "departureDate": "270226",
+            "departureTime": "2100",
+            "arrivalDate": "280226",
+            "arrivalTime": "0345",
+            "marketingCompany": "UL",
+            "operatingCompany": "UL",
+            "flightNumber": "232",
+            "bookingClass": "Y"
+        }
+    ],
+    "flightIndicator": "ET",
+    "ticketPrice": 85000,
+    "currency": "LKR",
+    "passengers": [
+        {
+            "surname": "PRADEEP",
+            "firstName": "LASANTHA",
+            "type": "Adult",
+            "email": "lasanthapradeep@gmail.com",
+            "phone": "+94713501706",
+            "passportNumber": "NV123456",
+            "passportNationality": "LK",
+            "passportExpiry": "180130",
+            "dateOfBirth": "230897",
+            "gender": "Male"
+        }
+    ]
+}
+
+### ============================================
+### MULTI-SEGMENT WITH SURFACE (ARNK) SEGMENT
+### ============================================
+### Open jaw: CMB → DXB (fly), DXB → AUH (surface/ground), AUH → CMB (fly)
+### For ARNK, include it in segments with type "ARNK" - no flight details needed
+### Note: To enable ARNK, the backend needs to support segmentType parameter
+### This endpoint creates initial PNR. Use subsequent endpoints for pricing and saving.
+POST http://localhost:8000/api/flights/create-multi-segment-pnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "segments": [
+      {
+        "origin": "CMB",
+        "destination": "AUH",
+        "departureDate": "240226",
+        "departureTime": "1640",
+        "arrivalDate": "240226",
+        "arrivalTime": "1945",
+        "marketingCompany": "EY",
+        "operatingCompany": "EY",
+        "flightNumber": "391",
+        "bookingClass": "U",
+        "segmentType": "AIR"
+      },
+      {
+        "origin": "AUH",
+        "destination": "XNB",
+        "departureDate": "240226",
+        "departureTime": "2035",
+        "arrivalDate": "240226",
+        "arrivalTime": "2235",
+        "marketingCompany": "EY",
+        "operatingCompany": "EY",
+        "flightNumber": "5426",
+        "bookingClass": "U",
+        "segmentType": "AIR"
+      },
+      {
+        "origin": "XNB",
+        "destination": "AUH",
+        "departureDate": "280226",
+        "departureTime": "2230",
+        "arrivalDate": "010326",
+        "arrivalTime": "0030",
+        "marketingCompany": "EY",
+        "operatingCompany": "EY",
+        "flightNumber": "5429",
+        "bookingClass": "U",
+        "segmentType": "AIR"
+      },
+      {
+        "origin": "AUH",
+        "destination": "CMB",
+        "departureDate": "010326",
+        "departureTime": "0215",
+        "arrivalDate": "010326",
+        "arrivalTime": "0815",
+        "marketingCompany": "EY",
+        "operatingCompany": "EY",
+        "flightNumber": "392",
+        "bookingClass": "U",
+        "segmentType": "AIR"
+      }
+    ],
+    "flightIndicator": "ET",
+    "passengers": [
+      {
+        "surname": "Mr Kelum",
+        "firstName": "Shashi",
+        "type": "ADT",
+        "email": "sample@gmail.com",
+        "phone": "+94763547852",
+        "dateOfBirth": "300126",
+        "passportNumber": "123456789",
+        "passportNationality": "LK",
+        "passportExpiry": "090626",
+        "gender": "M"
+      },
+      {
+        "surname": "Mr Rathik",
+        "firstName": "Sheroz",
+        "type": "CNN",
+        "email": "sample@gmail.com",
+        "phone": "+94763547852",
+        "dateOfBirth": "030588",
+        "passportNumber": "4659782",
+        "passportNationality": "LK",
+        "passportExpiry": "270929",
+        "gender": "M"
+      }
+    ],
+    "passengerSurname": "Mr Kelum",
+    "passengerFirstName": "Shashi",
+    "passportNumber": "123456789",
+    "passportNationality": "LK",
+    "passportExpiry": "090626",
+    "passengerType": "ADT",
+    "email": "sample@gmail.com",
+    "phone": "+94763547852",
+    "ticketDate": "100226",
+    "dateOfBirth": "300126",
+    "gender": "M"
+}
+
+### ============================================
+### POST-BOOKING OPERATIONS
+### ============================================
+
+
+### PNR Retrieve Endpoint
+POST http://localhost:8000/api/flights/pnr_retrieve
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pnrNumber": "9HJI5T"
+}
+
+### Fare Price (Confirmed Pricing)
+### This manually triggers Fare_PricePNRWithBookingClass for an existing PNR.
+### This should match the expected budget. Requires session data from previous calls.
+POST http://localhost:8000/api/flights/fare_price
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pnrNumber": "9XE84C",
+    "awsseSessionId": "SESSION_ID_FROM_PREVIOUS_CALL",
+    "awsseSequenceNumber": "SEQUENCE_NUMBER_FROM_PREVIOUS_CALL",
+    "awsseSecurityToken": "SECURITY_TOKEN_FROM_PREVIOUS_CALL"
+}
+
+### Create TST From Pricing
+### This stores the pricing in TST (Ticket Stock). Requires session data.
+POST http://localhost:8000/api/flights/ticket_CreateTSTFromPricing
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pnrNumber": "9XE84C",
+    "tstReferences": ["1"]
+}
+
+### Save PNR
+### This saves the PNR and ends the session. Requires session data.
+POST http://localhost:8000/api/flights/pnr_save
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pnrNumber": "9XE84C",
+    "awsseSessionId": "SESSION_ID_FROM_PREVIOUS_CALL",
+    "awsseSequenceNumber": "SEQUENCE_NUMBER_FROM_PREVIOUS_CALL",
+    "awsseSecurityToken": "SECURITY_TOKEN_FROM_PREVIOUS_CALL"
+}
+
+### Create FormOfPayment Endpoint
+POST http://127.0.0.1:8000/api/flights/createFormOfPayment
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pnrNumber": "7F2AKB",
+    "fopCode": "CASH"
+}
+
+
+### Issue Ticket
+POST http://localhost:8000/api/flights/issue_ticket
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pnrNumber": "7F2AKB",
+    "tstReferences": ["1"],
+    "fopCode": "CASH",
+    "commissionType": "P",
+    "commissionValue": "0"
+}
+
+### ============================================
+### MINI RULES FROM RECORD
+### ============================================
+POST http://localhost:8000/api/amadeus/mini-rules
+Content-Type: application/json
+Accept: application/json
+
+{
+    "pnr": "97AK3K"
+}
+
+### ============================================
+### CANCEL PNR
+### ============================================
+POST http://localhost:8000/api/amadeus/cancel_pnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "PNR_CONTROL_NUMBER": "97WVZF"
+}
+
+
+
+
+
+
+
+### ============================================
+### TEST CASES
+### ============================================
+
+### Fare Check And FareRules (InformativePricing)
+### NOTE: This provides a better indicative price than search but is still stateless.
+GET http://localhost:8000/api/flights/pricing_rules
+Content-Type: application/json
+Accept: application/json
+
+{
+  "origin": "CMB",
+  "destination": "PVG",
+  "departureDate": "260326",
+  "departureTime": "2020",
+  "arrivalDate": "270326",
+  "arrivalTime": "0535",
+  "marketingCompany": "MU",
+  "flightNumber": "6018",
+  "bookingClass": "L"
+}
+
+### NEED TO CHECK PRICES
+POST http://localhost:8000/api/flights/create-multi-segment-pnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "segments": [
+      {
+        "origin": "CMB",
+        "destination": "PVG",
+        "departureDate": "260326",
+        "departureTime": "2020",
+        "arrivalDate": "270326",
+        "arrivalTime": "0535",
+        "marketingCompany": "MU",
+        "operatingCompany": "MU",
+        "flightNumber": "6018",
+        "bookingClass": "L"
+      },
+      {
+        "origin": "PVG",
+        "destination": "NRT",
+        "departureDate": "270326",
+        "departureTime": "1045",
+        "arrivalDate": "270326",
+        "arrivalTime": "1425",
+        "marketingCompany": "MU",
+        "operatingCompany": "MU",
+        "flightNumber": "521",
+        "bookingClass": "L"
+      }
+    ],
+    "flightIndicator": "ET",
+    "passengerSurname": "KELUM",
+    "passengerFirstName": "SHASHI",
+    "passengerType": "ADT",
+    "email": "shashikelum07@mail.com",
+    "phone": "+94763759746",
+    "ticketDate": "010326",
+    "passportNumber": "32146879",
+    "passportNationality": "LK",
+    "passportExpiry": "271229",
+    "dateOfBirth": "210896",
+    "gender": "M",
+    "passengers": [
+      {
+        "surname": "KELUM",
+        "firstName": "SHASHI",
+        "type": "Adult",
+        "email": "shashikelum07@mail.com",
+        "phone": "+94763759746",
+        "dateOfBirth": "210896",
+        "passportNumber": "32146879",
+        "passportNationality": "LK",
+        "passportExpiry": "271229",
+        "gender": "M"
+      },
+      {
+        "surname": "WIJETHUNGA",
+        "firstName": "SAMANMALI",
+        "type": "Child",
+        "email": "shashikelum07@mail.com",
+        "phone": "+94763759746",
+        "dateOfBirth": "090896",
+        "passportNumber": "321658972",
+        "passportNationality": "LK",
+        "passportExpiry": "261229",
+        "gender": "F"
+      }
+    ]
+  }
+
+
+### PNR CREATION ERR
+POST http://localhost:8000/api/flights/create-multi-segment-pnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "segments": [
+      {
+        "origin": "CMB",
+        "destination": "CGK",
+        "departureDate": "180326",
+        "departureTime": "0725",
+        "arrivalDate": "180326",
+        "arrivalTime": "1335",
+        "marketingCompany": "UL",
+        "operatingCompany": "UL",
+        "flightNumber": "364",
+        "bookingClass": "L"
+      },
+      {
+        "origin": "CGK",
+        "destination": "KUL",
+        "departureDate": "180326",
+        "departureTime": "1540",
+        "arrivalDate": "180326",
+        "arrivalTime": "1850",
+        "marketingCompany": "UL",
+        "operatingCompany": "MH",
+        "flightNumber": "2720",
+        "bookingClass": "L"
+      },
+      {
+        "origin": "KUL",
+        "destination": "CMB",
+        "departureDate": "250326",
+        "departureTime": "1630",
+        "arrivalDate": "250326",
+        "arrivalTime": "1735",
+        "marketingCompany": "W2",
+        "operatingCompany": "8D",
+        "flightNumber": "1864",
+        "bookingClass": "L"
+      }
+    ],
+    "flightIndicator": "ET",
+    "passengerSurname": "KELUM",
+    "passengerFirstName": "SHASHI",
+    "passengerType": "ADT",
+    "email": "shashikelum07@mail.com",
+    "phone": "+94763759746",
+    "ticketDate": "100326",
+    "passportNumber": "32146879",
+    "passportNationality": "LK",
+    "passportExpiry": "271229",
+    "dateOfBirth": "210896",
+    "gender": "M",
+    "passengers": [
+      {
+        "surname": "KELUM",
+        "firstName": "SHASHI",
+        "type": "Adult",
+        "email": "shashikelum07@mail.com",
+        "phone": "+94763759746",
+        "dateOfBirth": "210896",
+        "passportNumber": "32146879",
+        "passportNationality": "LK",
+        "passportExpiry": "271229",
+        "gender": "M"
+      },
+      {
+        "surname": "WIJETHUNGA",
+        "firstName": "SAMANMALI",
+        "type": "Child",
+        "email": "shashikelum07@mail.com",
+        "phone": "+94763759746",
+        "dateOfBirth": "090896",
+        "passportNumber": "321658972",
+        "passportNationality": "LK",
+        "passportExpiry": "261229",
+        "gender": "F"
+      },
+      {
+        "surname": "WIJETNGA",
+        "firstName": "SMALI",
+        "type": "Child",
+        "email": "sk@mail.com",
+        "phone": "+9477548753",
+        "dateOfBirth": "090896",
+        "passportNumber": "323142165",
+        "passportNationality": "LK",
+        "passportExpiry": "261229",
+        "gender": "F"
+      }
+    ]
+}
+
+### PNR CREATION ERR
+POST http://localhost:8000/api/flights/create-multi-segment-pnr
+Content-Type: application/json
+Accept: application/json
+
+{
+    "segments": [
+      {
+        "origin": "NRT",
+        "destination": "SIN",
+        "departureDate": "310326",
+        "departureTime": "1110",
+        "arrivalDate": "310326",
+        "arrivalTime": "1720",
+        "marketingCompany": "NH",
+        "operatingCompany": "SQ",
+        "flightNumber": "6253",
+        "bookingClass": "W"
+      },
+      {
+        "origin": "SIN",
+        "destination": "CMB",
+        "departureDate": "310326",
+        "departureTime": "2010",
+        "arrivalDate": "310326",
+        "arrivalTime": "2130",
+        "marketingCompany": "UL",
+        "operatingCompany": "UL",
+        "flightNumber": "309",
+        "bookingClass": "W"
+      }
+    ],
+    "flightIndicator": "ET",
+    "passengerSurname": "KELUM",
+    "passengerFirstName": "SHASHI",
+    "passengerType": "ADT",
+    "email": "shashikelum07@mail.com",
+    "phone": "+94763759746",
+    "ticketDate": "280226",
+    "passportNumber": "32146879",
+    "passportNationality": "LK",
+    "passportExpiry": "271229",
+    "dateOfBirth": "210896",
+    "gender": "M",
+    "passengers": [
+      {
+        "surname": "KELUM",
+        "firstName": "SHASHI",
+        "type": "Adult",
+        "email": "shashikelum07@mail.com",
+        "phone": "+94763759746",
+        "dateOfBirth": "210896",
+        "passportNumber": "32146879",
+        "passportNationality": "LK",
+        "passportExpiry": "271229",
+        "gender": "M"
+      },
+      {
+        "surname": "WIJETHUNGA",
+        "firstName": "SAMANMALI",
+        "type": "Child",
+        "email": "shashikelum07@mail.com",
+        "phone": "+94763759746",
+        "dateOfBirth": "090896",
+        "passportNumber": "321658972",
+        "passportNationality": "LK",
+        "passportExpiry": "261229",
+        "gender": "F"
+      }
+    ]
+}
+
+### ============================================
+### TEST MULTI-CARRIER INFORMATIVE PRICING
+### ============================================
+### Testing Fare_InformativePricingWithoutPNR with multiple marketing companies.
+### Should trigger the Validating Carrier (VC) pricing option.
+GET http://localhost:8000/api/flights/pricing_rules
+Content-Type: application/json
+Accept: application/json
+
+{
+    "segments": [
+      {
+        "departureAirport": "CMB",
+        "arrivalAirport": "CGK",
+        "departureDate": "180326",
+        "departureTime": "0725",
+        "arrivalDate": "180326",
+        "arrivalTime": "1335",
+        "marketingCompany": "UL",
+        "operatingCompany": "UL",
+        "flightNumber": "364",
+        "bookingClass": "L"
+      },
+      {
+        "departureAirport": "CGK",
+        "arrivalAirport": "KUL",
+        "departureDate": "180326",
+        "departureTime": "1540",
+        "arrivalDate": "180326",
+        "arrivalTime": "1850",
+        "marketingCompany": "UL",
+        "operatingCompany": "MH",
+        "flightNumber": "2720",
+        "bookingClass": "L"
+      },
+      {
+        "departureAirport": "KUL",
+        "arrivalAirport": "CMB",
+        "departureDate": "250326",
+        "departureTime": "1630",
+        "arrivalDate": "250326",
+        "arrivalTime": "1735",
+        "marketingCompany": "W2",
+        "operatingCompany": "8D",
+        "flightNumber": "1864",
+        "bookingClass": "L"
+      }
+    ]
+}
